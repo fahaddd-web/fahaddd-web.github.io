@@ -1,2 +1,856 @@
-<h1>my name is Fahad</h1>
-<img src="Fahad.jpeg" width="500" />
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fahad Abdullah Idris — Portofolio</title>
+    <meta name="description" content="Landing page personal Fahad" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #13131a;
+        --card: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #ececf1;
+        --muted: #9a9aa8;
+        --accent: #d4af7a; /* emas lembut — ganti sesuai selera */
+        --accent-2: #8b7cf6;
+        --radius: 18px;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Inter", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1100px, 100% - 3rem);
+        margin-inline: auto;
+      }
+
+      /* Latar belakang glow */
+      .glow {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            600px 400px at 15% 10%,
+            rgba(139, 124, 246, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            500px 400px at 90% 30%,
+            rgba(212, 175, 122, 0.14),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 500px at 50% 100%,
+            rgba(139, 124, 246, 0.1),
+            transparent 60%
+          );
+      }
+
+      /* Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(11, 11, 15, 0.6);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 68px;
+      }
+      .logo {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.92rem;
+        color: var(--muted);
+        transition: color 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .btn-nav {
+        padding: 0.55rem 1.2rem;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        transition: 0.25s;
+      }
+      .btn-nav:hover {
+        background: var(--accent);
+        color: #111;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 90px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.4rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1.6rem;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 10px #4ade80;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.8rem, 7vw, 5.2rem);
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .typed {
+        color: var(--accent-2);
+        font-family: var(--serif);
+        font-style: italic;
+      }
+      .hero p.lead {
+        margin: 1.6rem 0 2.2rem;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        font-weight: 300;
+      }
+      .cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 0.9rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          background 0.25s;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #14110a;
+        box-shadow: 0 8px 30px rgba(212, 175, 122, 0.25);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 40px rgba(212, 175, 122, 0.35);
+      }
+      .btn-ghost {
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+      .btn-ghost:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+      }
+
+      .avatar-wrap {
+        position: relative;
+        justify-self: center;
+      }
+      .avatar-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -14px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          var(--accent),
+          var(--accent-2),
+          var(--accent)
+        );
+        filter: blur(22px);
+        opacity: 0.45;
+        animation: spin 10s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .avatar {
+        position: relative;
+        width: min(340px, 70vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: linear-gradient(135deg, #1b1b26, #0f0f15);
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-size: 6rem;
+        color: var(--accent);
+        overflow: hidden;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Section umum */
+      section {
+        padding: 7rem 0;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+      }
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1.2rem;
+        letter-spacing: -0.5px;
+      }
+      .sub {
+        color: var(--muted);
+        max-width: 560px;
+        font-weight: 300;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 3rem;
+        margin-top: 2.5rem;
+      }
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 1.2rem;
+        font-weight: 300;
+      }
+      .info-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.8rem;
+        backdrop-filter: blur(10px);
+      }
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.94rem;
+      }
+      .info-row:last-child {
+        border: none;
+      }
+      .info-row span:first-child {
+        color: var(--muted);
+      }
+
+      /* Stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 3rem;
+      }
+      .stat {
+        text-align: center;
+        padding: 1.6rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .stat b {
+        font-family: var(--serif);
+        font-size: 2.6rem;
+        font-weight: 400;
+        color: var(--accent);
+        display: block;
+      }
+      .stat small {
+        color: var(--muted);
+      }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.4rem;
+        margin-top: 3rem;
+      }
+      .skill {
+        padding: 1.8rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .skill:hover {
+        transform: translateY(-6px);
+        border-color: rgba(212, 175, 122, 0.5);
+      }
+      .skill .ico {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+      .skill h3 {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+      .skill p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 300;
+      }
+      .bar {
+        height: 5px;
+        background: var(--border);
+        border-radius: 99px;
+        margin-top: 1.2rem;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.6rem;
+        margin-top: 3rem;
+      }
+      .project {
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--bg-soft);
+        overflow: hidden;
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .project:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .thumb {
+        height: 180px;
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-size: 2.4rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .t1 {
+        background: linear-gradient(135deg, #3b2f63, #8b7cf6);
+      }
+      .t2 {
+        background: linear-gradient(135deg, #5a4524, #d4af7a);
+      }
+      .t3 {
+        background: linear-gradient(135deg, #1f3a4d, #4aa3c7);
+      }
+      .project .body {
+        padding: 1.5rem;
+      }
+      .project h3 {
+        font-family: var(--serif);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      .project p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 300;
+      }
+      .tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .tags span {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.7rem;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        color: var(--muted);
+      }
+
+      /* Timeline */
+      .timeline {
+        margin-top: 3rem;
+        border-left: 1px solid var(--border);
+        padding-left: 2rem;
+      }
+      .tl-item {
+        position: relative;
+        margin-bottom: 2.4rem;
+      }
+      .tl-item::before {
+        content: "";
+        position: absolute;
+        left: -2.45rem;
+        top: 0.55rem;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgba(212, 175, 122, 0.15);
+      }
+      .tl-item small {
+        color: var(--accent);
+        letter-spacing: 1px;
+      }
+      .tl-item h3 {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      .tl-item p {
+        color: var(--muted);
+        font-weight: 300;
+        font-size: 0.94rem;
+      }
+
+      /* Contact */
+      .contact-box {
+        text-align: center;
+        padding: 4.5rem 2rem;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(
+            500px 250px at 50% 0%,
+            rgba(212, 175, 122, 0.14),
+            transparent 70%
+          ),
+          var(--card);
+      }
+      .contact-box h2 {
+        margin-bottom: 1rem;
+      }
+      .contact-box .sub {
+        margin: 0 auto 2rem;
+      }
+      .socials {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2.2rem;
+        flex-wrap: wrap;
+      }
+      .socials a {
+        padding: 0.6rem 1.3rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        color: var(--muted);
+        transition: 0.25s;
+      }
+      .socials a:hover {
+        color: var(--text);
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Reveal animasi */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Responsif */
+      @media (max-width: 860px) {
+        .hero-grid,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .avatar-wrap {
+          order: -1;
+        }
+        .nav-links {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container nav-inner">
+        <a href="#home" class="logo">Fahad<span>.</span></a>
+        <ul class="nav-links">
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#skills">Keahlian</a></li>
+          <li><a href="#projects">Proyek</a></li>
+          <li><a href="#journey">Perjalanan</a></li>
+        </ul>
+        <a href="#contact" class="btn-nav">085239099588</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge">
+            <span class="dot"></span> Terbuka untuk kesempatan baru
+          </div>
+          <h1>
+            Halo, saya <em>Fahad Abdullah Idris</em>.<br />Seorang Programmer
+            sekaligus Trader
+            <span class="typed" id="typed"></span>
+          </h1>
+          <p class="lead">
+            Saya membangun hal-hal digital yang rapi, bermakna, dan nyaman
+            dipakai. Berbasis di Mataram, Indonesia.
+          </p>
+          <div class="cta">
+            <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+            <a href="#contact" class="btn btn-ghost">Mari Berkolaborasi</a>
+          </div>
+        </div>
+        <div class="avatar-wrap reveal">
+          <div class="avatar">
+            <img src="WhatsApp Image 2026-11-29 at 11.24.52.jpeg" alt="Fahad" />
+            DARK
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Tentang Saya</p>
+          <h2>Sedikit cerita tentang saya</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Tulis perkenalan singkatmu di sini. Ceritakan siapa dirimu, apa
+              yang kamu kerjakan, dan apa yang membuatmu bersemangat setiap
+              hari.
+            </p>
+            <p>
+              Tambahkan satu paragraf lagi tentang nilai yang kamu pegang, hobi,
+              atau tujuan karier. Jaga tetap singkat, jujur, dan personal.
+            </p>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-row">
+              <span>Nama</span><span>Fahad Abdullah Idris</span>
+            </div>
+            <div class="info-row">
+              <span>Lokasi</span><span>Mataram, Indonesia</span>
+            </div>
+            <div class="info-row"><span>Profesi</span><span>Trading</span></div>
+            <div class="info-row">
+              <span>Email</span><span>fahadgamers420@gmail.com</span>
+            </div>
+            <div class="info-row">
+              <span>Status</span><span>Belum Menikah</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b data-count="3">0</b><small>1 Tahun</small></div>
+          <div class="stat">
+            <b data-count="25">0</b><small>Belum ada project</small>
+          </div>
+          <div class="stat">
+            <b data-count="15">0</b><small>Klien puas, saya senang</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Hacker dan Trader</p>
+          <h2>Pemain Bola</h2>
+          <p class="sub">
+            Kombinasi kemampuan teknis dan sentuhan desain untuk hasil yang
+            utuh.
+          </p>
+        </div>
+        <div class="skills">
+          <div class="skill reveal">
+            <div class="ico">💻</div>
+            <h3>Pengembangan Web</h3>
+            <p>HTML, CSS, JavaScript, dan framework modern.</p>
+            <div class="bar"><i data-w="90%"></i></div>
+          </div>
+          <div class="skill reveal">
+            <div class="ico">🎨</div>
+            <h3>Desain UI/UX</h3>
+            <p>Antarmuka bersih, intuitif, dan konsisten.</p>
+            <div class="bar"><i data-w="80%"></i></div>
+          </div>
+          <div class="skill reveal">
+            <div class="ico">📈</div>
+            <h3>Pemasaran Digital</h3>
+            <p>SEO, konten, dan strategi pertumbuhan.</p>
+            <div class="bar"><i data-w="70%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Proyek</p>
+          <h2>Karya pilihan</h2>
+          <p class="sub">Beberapa hasil kerja yang paling saya banggakan.</p>
+        </div>
+        <div class="projects">
+          <a href="#" class="project reveal">
+            <div class="thumb t1">Proyek 01</div>
+            <div class="body">
+              <h3>Toko Online</h3>
+              <p>Platform e-commerce dengan pengalaman belanja yang mulus.</p>
+              <div class="tags"><span>React</span><span>Node.js</span></div>
+            </div>
+          </a>
+          <a href="#" class="project reveal">
+            <div class="thumb t2">Proyek 02</div>
+            <div class="body">
+              <h3>Aplikasi Dashboard</h3>
+              <p>Dashboard analitik data yang interaktif dan mudah dibaca.</p>
+              <div class="tags"><span>Vue</span><span>Chart.js</span></div>
+            </div>
+          </a>
+          <a href="#" class="project reveal">
+            <div class="thumb t3">Proyek 03</div>
+            <div class="body">
+              <h3>Website Perusahaan</h3>
+              <p>Company profile modern dengan performa tinggi.</p>
+              <div class="tags"><span>HTML</span><span>Tailwind</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Perjalanan</p>
+          <h2>Pengalaman &amp pendidikan</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <small>2025 — Sekarang</small>
+            <h3>Freelance Web Developer</h3>
+            <p>
+              Mengerjakan berbagai proyek website untuk klien lokal dan
+              internasional.
+            </p>
+          </div>
+          <div class="tl-item reveal">
+            <small>2022 — 2024</small>
+            <h3>Junior Developer · NVDIA</h3>
+            <p>Membangun dan merawat fitur aplikasi web bersama tim.</p>
+          </div>
+          <div class="tl-item reveal">
+            <small>2025 — 2027</small>
+            <h3>S1 Teknik Informatika · Universitas Hamzanwadi</h3>
+            <p>Fokus pada pengembangan perangkat lunak dan desain antarmuka.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <p class="eyebrow">085239099588</p>
+          <h2>Punya ide? Ayo kita wujudkan.</h2>
+          <p class="sub">
+            Saya selalu senang berdiskusi tentang proyek baru atau sekadar
+            bertukar pikiran.
+          </p>
+          <a href="mailto:halo@emailkamu.com" class="btn btn-primary"
+            >Kirim Email</a
+          >
+          <div class="socials">
+            <a href="#">GitHub</a><a href="#">LinkedIn</a
+            ><a href="#">fahad.ai_</a><a href="#">085239099588</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Fahad aja. Dibuat di Australia.</footer>
+
+    <script>
+      // Efek mengetik
+      const words = ["Web Developer", "UI/UX Designer", "Kreator Digital"];
+      const el = document.getElementById("typed");
+      let w = 0,
+        c = 0,
+        del = false;
+      (function type() {
+        const word = words[w];
+        el.textContent = word.slice(0, c);
+        if (!del && c < word.length) {
+          c++;
+          setTimeout(type, 90);
+        } else if (!del) {
+          del = true;
+          setTimeout(type, 1400);
+        } else if (c > 0) {
+          c--;
+          setTimeout(type, 45);
+        } else {
+          del = false;
+          w = (w + 1) % words.length;
+          setTimeout(type, 300);
+        }
+      })();
+
+      // Animasi muncul saat scroll + bar skill + hitung angka
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("show");
+            e.target
+              .querySelectorAll("[data-w]")
+              .forEach((b) => (b.style.width = b.dataset.w));
+            e.target.querySelectorAll("[data-count]").forEach((n) => {
+              const target = +n.dataset.count;
+              let cur = 0;
+              const step = Math.max(1, Math.ceil(target / 40));
+              const t = setInterval(() => {
+                cur = Math.min(cur + step, target);
+                n.textContent = cur + (cur === target ? "+" : "");
+                if (cur === target) clearInterval(t);
+              }, 40);
+            });
+            io.unobserve(e.target);
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".reveal").forEach((r) => io.observe(r));
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
